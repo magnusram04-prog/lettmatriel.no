@@ -1,1 +1,0 @@
-import{j as o}from"./index-CxkBmL82.js";import{U as t}from"./Upload-CO9E3UtA.js";import"./react-BRnhmgIC.js";import"./supabase-s3XNS0mn.js";function e({membership:r}){return o.jsx(t,{membership:r})}export{e as default};
