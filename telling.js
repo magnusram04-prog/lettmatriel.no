@@ -39,7 +39,7 @@
     var el = e.target.closest && e.target.closest("[data-spor], a, button");
     if (!el) return;
     // I appen (forsiden etter innlogging) teller vi ikke: bare det besøkende ser.
-    if (document.getElementById("root") && !el.closest(".landing")) return;
+    if (document.getElementById("root") && !el.closest(".landing") && !el.hasAttribute("data-spor")) return;
     var label = el.getAttribute("data-spor");
     if (!label && el.tagName === "A") {
       var href = el.getAttribute("href") || "";
