@@ -27,3 +27,5 @@ th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom:
 footer { text-align: center; margin-top: 24px; font-size: 14px; }
 ul, ol { padding-left: 22px; }
 li + li { margin-top: 8px; } /* lenker i lister: nok avstand for tommelen */
+.byline { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.sidelenker { font-size: 14px; line-height: 1.9; }
