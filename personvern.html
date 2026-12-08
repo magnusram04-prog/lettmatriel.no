@@ -54,7 +54,11 @@
     </ul>
 
     <h2>Besøk på nettsiden</h2>
-    <p>Vi teller sidevisninger per dag og side, og hvilket nettsted besøket kom fra (bare domenet, for eksempel google.com). Vi teller også, som antall per dag, om besøket er fra mobil eller PC, hvilke knapper og lenker som blir trykket på, hvor langt ned på siden folk leser, hvor lenge siden er åpen (10, 30, 60 eller 180 sekunder), og om det å lage konto gikk eller feilet. Ingenting om deg som besøker lagres: ingen IP-adresse, ingen informasjonskapsler og ingen lagring i nettleseren. Logger du inn, husker nettleseren innloggingen og visningsvalgene dine lokalt, slik at du slipper å logge inn hver gang.</p>
+    <p>Vi teller sidevisninger per dag og side, og hvilket nettsted besøket kom fra (bare domenet, for eksempel google.com). Vi teller også, som antall per dag, om besøket er fra mobil eller PC, hvilke knapper og lenker som blir trykket på, hvor langt ned på siden folk leser, hvor lenge siden er åpen (10, 30, 60 eller 180 sekunder), og om det å lage konto gikk eller feilet. Denne tellingen lagrer ingenting om deg som besøker: ingen IP-adresse, ingen informasjonskapsler og ingen lagring i nettleseren. Logger du inn, husker nettleseren innloggingen og visningsvalgene dine lokalt, slik at du slipper å logge inn hver gang.</p>
+
+    <h2>Meta-pikselen (bare hvis du trykker Godta)</h2>
+    <p>Første gang du besøker siden, spør vi om du godtar Meta-pikselen. Den bruker vi for å måle om annonsene våre på Facebook og Instagram gir nye brukere, og for å vise annonser til folk som har besøkt siden. Trykker du Godta, lastes pikselen fra Meta Platforms Ireland. Den setter informasjonskapsler og sender Meta hvilken side du besøker, nettleseren din, IP-adressen og at en konto ble laget, uten e-post eller navn. Meta kan behandle dette i USA. Grunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1 a og ekomloven § 2-7b). Trykker du Avslå, lastes ingenting fra Meta. Valget ditt huskes i nettleseren din (localStorage, «lm-samtykke»).</p>
+    <p><button type="button" onclick="window.lmEndreSamtykke &amp;&amp; window.lmEndreSamtykke()">Endre valget ditt</button></p>
 
     <h2>Hvem som behandler opplysningene for oss</h2>
     <p>Data lagres hos Supabase (database og innlogging) i EU, i Stockholm (eu-north-1). Nettsiden ligger hos GitHub Pages, som ser IP-adressen til de som besøker siden. AI-assistenten bruker Anthropic i USA. Supabase og Anthropic er databehandlere for oss, med databehandleravtale. Selv om databasen ligger i EU, kan Supabase behandle logger og supportsaker utenfor EU, og Anthropic behandler teksten til assistenten i USA. Grunnlaget for overføringen er EUs standard personvernbestemmelser (SCC). Anthropic sletter teksten etter høyst 30 dager og bruker den ikke til å trene modeller. Utover dette deler vi ikke opplysninger med andre, unntatt når loven krever det.</p>
@@ -75,5 +79,6 @@
 
   <footer class="muted">LettMateriell Ramberg · org.nr. 938 774 358 · <a href="vilkar.html">Vilkår</a> · <a href="./">Til forsiden</a></footer>
 </main>
+<script src="/samtykke.js" defer></script>
 </body>
 </html>
