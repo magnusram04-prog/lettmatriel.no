@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply saved display settings before the first paint, so nothing flashes.
+      // Dark mode is the default; only a saved choice of light mode turns it off.
+      document.documentElement.dataset.theme = "dark";
+      try {
+        if (localStorage.getItem("lettmateriell.theme") === "light") {
+          delete document.documentElement.dataset.theme;
+        }
+        if (localStorage.getItem("lettmateriell.density") === "compact") {
+          document.documentElement.dataset.density = "compact";
+        }
+      } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#5cc28a" />
+    <!-- Open the connection to the database while the page loads, not after. -->
+    <link rel="preconnect" href="https://afhiqccalddlfvmxjivs.supabase.co" crossorigin />
+    <link rel="preload" as="image" href="/demo-poster.jpg" fetchpriority="high" />
+    <title>LettMateriell – sammenlign priser hos elektrogrossistene</title>
+    <meta name="description" content="Gratis utvidelse til Chrome og Edge for elektrofirma. Se samme vare hos Ahlsell, Onninen, Solar og de andre elgrossistene, med firmaets egen nettopris." />
+    <link rel="canonical" href="https://lettmateriell.no/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LettMateriell" />
+    <meta property="og:title" content="LettMateriell – sammenlign priser hos elektrogrossistene" />
+    <meta property="og:description" content="Se hva varen koster hos de andre grossistene rett på varesiden. Laget for elektrofirma i Norge, av en elektriker." />
+    <meta property="og:url" content="https://lettmateriell.no/" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:image" content="https://lettmateriell.no/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://lettmateriell.no/#website",
+            "name": "LettMateriell",
+            "alternateName": "Lett Materiell",
+            "url": "https://lettmateriell.no/",
+            "inLanguage": "nb",
+            "publisher": { "@id": "https://lettmateriell.no/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://lettmateriell.no/#org",
+            "name": "LettMateriell",
+            "legalName": "LettMateriell Ramberg",
+            "url": "https://lettmateriell.no/",
+            "logo": "https://lettmateriell.no/logo-512.png",
+            "email": "magnus@lettmateriell.no",
+            "sameAs": ["https://chromewebstore.google.com/detail/lgankhgliiklcdokaannphmoegfhaakf", "https://microsoftedge.microsoft.com/addons/detail/nmkcibkmpnjaflipgljngpjcggiidgpm"],
+            "description": "Utvidelse til Chrome og Edge for elektrofirma i Norge. Viser samme vare hos de andre grossistene, med firmaets egne priser, rett på varesiden.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Oslo",
+              "addressCountry": "NO"
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Organisasjonsnummer",
+              "value": "938774358"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "LettMateriell",
+            "url": "https://lettmateriell.no/",
+            "downloadUrl": "https://chromewebstore.google.com/detail/lgankhgliiklcdokaannphmoegfhaakf",
+            "sameAs": ["https://chromewebstore.google.com/detail/lgankhgliiklcdokaannphmoegfhaakf", "https://microsoftedge.microsoft.com/addons/detail/nmkcibkmpnjaflipgljngpjcggiidgpm"],
+            "applicationCategory": "BusinessApplication",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+            "publisher": { "@id": "https://lettmateriell.no/#org" },
+            "operatingSystem": "Chrome, Microsoft Edge",
+            "inLanguage": "nb",
+            "description": "Utvidelse til Chrome og Edge som viser samme vare hos de andre grossistene, med firmaets egne priser, rett på varesiden hos Ahlsell, Brødrene Dahl, Onninen, Solar, Heidenreich, Berggård Amundsen, Elektroimportøren, Malmbergs, Etman og Eldirekte."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://lettmateriell.no/#faq",
+            "inLanguage": "nb",
+            "mainEntity": [
+              { "@type": "Question", "name": "Hva koster LettMateriell?", "acceptedAnswer": { "@type": "Answer", "text": "Ingenting. LettMateriell er gratis, og den skal fortsette å være gratis. Du trenger bare en konto på lettmateriell.no." } },
+              { "@type": "Question", "name": "Kan grossisten eller andre firma se prisene våre?", "acceptedAnswer": { "@type": "Answer", "text": "Nei. Prisene er bare synlige for deg og kollegene i firmaet ditt. Vi deler eller selger aldri prisene, verken til grossister, produsenter eller andre." } },
+              { "@type": "Question", "name": "Hvilke grossister virker den hos?", "acceptedAnswer": { "@type": "Answer", "text": "Ahlsell, Brødrene Dahl, Onninen, Solar, Heidenreich, Berggård Amundsen, Elektroimportøren, Malmbergs, Etman og Eldirekte." } },
+              { "@type": "Question", "name": "Hvorfor står noen varer uten pris?", "acceptedAnswer": { "@type": "Answer", "text": "Utvidelsen henter ikke priser i bakgrunnen. En pris vises når noen i firmaet har sett varen hos den grossisten. Jo mer dere bruker den, jo flere varer har pris." } },
+              { "@type": "Question", "name": "Virker den på mobil?", "acceptedAnswer": { "@type": "Answer", "text": "Utvidelsen virker i Chrome og Edge på PC. På mobilen kan du logge inn på lettmateriell.no og søke opp varen, men den delen virker ikke like godt ennå." } },
+              { "@type": "Question", "name": "Endrer LettMateriell avtalene våre hos grossistene?", "acceptedAnswer": { "@type": "Answer", "text": "Nei. LettMateriell endrer ikke prisene eller avtalene deres, og den bestiller ikke varer." } }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-DLyifTm2.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BRnhmgIC.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-s3XNS0mn.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BnV7gDf2.css">
+  </head>
+  <body>
+    <!-- Read by Google without JavaScript. React replaces it when the app loads. -->
+    <div id="root">
+      <p>LettMateriell – utvidelse til Chrome og Edge for elektrofirma</p>
+      <h1>Sammenlign prisen hos elektrogrossistene – rett på varesiden.</h1>
+      <p>Åpne en elektrovare hos Ahlsell, Onninen, Solar eller en annen grossist. LettMateriell viser den samme varen hos de andre grossistene i et panel nede til høyre, med lenke rett til varen og firmaets egne priser.</p>
+      <p><a href="https://chromewebstore.google.com/detail/lgankhgliiklcdokaannphmoegfhaakf">Legg til i Chrome – gratis</a>. <a href="https://microsoftedge.microsoft.com/addons/detail/nmkcibkmpnjaflipgljngpjcggiidgpm">Legg til i Microsoft Edge</a>.</p>
+      <p><img src="/demo-poster.jpg" width="1280" height="912" style="max-width:100%;height:auto" alt="LettMateriell i Chrome: panelet nede til høyre viser samme vare hos de andre elektrogrossistene, på en vareside hos Onninen" /></p>
+      <ul>
+      <li>Virker hos ti grossister: Ahlsell, Brødrene Dahl, Onninen, Solar, Heidenreich, Berggård Amundsen, Elektroimportøren, Malmbergs, Etman og Eldirekte.</li>
+      <li>Prisene deres er bare synlige for dere.</li>
+      <li>Laget av Magnus, som er elektriker.</li>
+      </ul>
+      <p>12 firma har tatt den i bruk siden lanseringen 11. november.</p>
+      <blockquote>«Genial løsning som jeg skulle hatt der jeg jobbet tidligere.» Elektroingeniør, på LinkedIn</blockquote>
+      <blockquote>«Skal definitivt sjekke ut neste gang jeg skal bestille varer.» Prosjektleder, på LinkedIn</blockquote>
+      <h2>Hvilken grossist er billigst?</h2>
+      <p>Det avhenger av varen og av avtalen firmaet ditt har hos hver grossist. LettMateriell viser firmaets egen nettopris hos de andre grossistene, rett på varesiden, så dere ser forskjellen selv. <a href="hvilken-grossist-er-billigst.html">Les hvordan du sammenligner priser mellom grossistene</a>.</p>
+      <h2>Dette viser panelet</h2>
+      <p>Utvidelsen leser EL-nummer, NRF-nummer, EAN og varenavn på varesiden du har åpen, og finner samme vare hos de andre grossistene. Panelet viser lenke rett til varen og firmaets egen nettopris der det finnes en pris. Billigste pris står øverst, og hver pris har dato. Priser eldre enn 60 dager regnes som gamle.</p>
+      <p>Utvidelsen henter ikke priser i bakgrunnen. En pris lagres når noen i firmaet åpner varen mens de er logget inn hos grossisten. Etter et par dager med vanlig bestilling har firmaet lagret nok priser til at den fungerer godt.</p>
+      <h2>Grossistene</h2>
+      <p>Les mer om hvordan det virker hos <a href="ahlsell-sammenlign-pris.html">Ahlsell</a>, <a href="onninen-sammenlign-pris.html">Onninen</a>, <a href="solar-sammenlign-pris.html">Solar</a> og <a href="elektroimportoren-sammenlign-pris.html">Elektroimportøren</a>. Hos Malmbergs og Etman lagres også firmaets nettopris. Hos Eldirekte er prisen lik for alle. Hos Heidenreich og Berggård Amundsen viser panelet foreløpig bare lenken til varen.</p>
+      <h2>Prisene er deres</h2>
+      <p>Prisene er bare synlige for deg og kollegene i firmaet ditt. Skillet er låst i selve databasen, ikke bare i appen, så andre firma ser dem aldri. Vi deler eller selger aldri prisene, verken til grossister, produsenter eller andre. Data sendes kryptert og lagres i EU, hos Supabase i Stockholm.</p>
+      <p>Utvidelsen leser ikke nettleserloggen, passordene hos grossistene, handlekurven eller betalingsopplysninger. Den endrer ikke prisene eller avtalene deres, og den bestiller ikke varer. Lagring av priser kan slås av i utvidelsens meny.</p>
+      <h2>Hvem LettMateriell er for</h2>
+      <p>LettMateriell er for elektrofirma i Norge som handler hos grossistene. Den er laget for firma, ikke for privatkunder. Kolleger med samme e-postdomene havner automatisk i samme firma, så alle ser de samme prisene. Du trenger Chrome eller Microsoft Edge på PC og en gratis konto.</p>
+      <h2>Spørsmål og svar</h2>
+      <h3>Hva koster LettMateriell?</h3><p>Ingenting. LettMateriell er gratis, og den skal fortsette å være gratis. Du trenger bare en konto på lettmateriell.no.</p>
+      <h3>Kan grossisten eller andre firma se prisene våre?</h3><p>Nei. Prisene er bare synlige for deg og kollegene i firmaet ditt. Vi deler eller selger aldri prisene, verken til grossister, produsenter eller andre.</p>
+      <h3>Hvilke grossister virker den hos?</h3><p>Ahlsell, Brødrene Dahl, Onninen, Solar, Heidenreich, Berggård Amundsen, Elektroimportøren, Malmbergs, Etman og Eldirekte.</p>
+      <h3>Hvorfor står noen varer uten pris?</h3><p>Utvidelsen henter ikke priser i bakgrunnen. En pris vises når noen i firmaet har sett varen hos den grossisten. Jo mer dere bruker den, jo flere varer har pris.</p>
+      <h3>Virker den på mobil?</h3><p>Utvidelsen virker i Chrome og Edge på PC. På mobilen kan du logge inn på lettmateriell.no og søke opp varen, men den delen virker ikke like godt ennå.</p>
+      <h3>Endrer LettMateriell avtalene våre hos grossistene?</h3><p>Nei. LettMateriell endrer ikke prisene eller avtalene deres, og den bestiller ikke varer.</p>
+      <p>Les også: <a href="hva-er-nettopris.html">Hva er nettopris?</a> · <a href="el-grossist.html">Elgrossister i Norge</a> · <a href="rabattgruppe-grossist.html">Hva er en rabattgruppe?</a> · <a href="finn-samme-vare-hos-annen-grossist.html">Finn samme vare hos en annen grossist</a> · <a href="ahlsell-eller-solar.html">Ahlsell eller Solar?</a></p>
+      <p><a href="chrome-utvidelse.html">Slik virker utvidelsen</a> · <a href="om-lettmateriell.html">Om LettMateriell</a> · <a href="sporsmal.html">Spørsmål og svar</a> · <a href="personvern.html">Personvern</a></p>
+      <p>LettMateriell Ramberg (enkeltpersonforetak), org.nr. 938 774 358, Oslo. Kontakt: <a href="mailto:magnus@lettmateriell.no">magnus@lettmateriell.no</a></p>
+    </div>
+    <script src="/telling.js" defer></script>
+    <script src="/samtykke.js" defer></script>
+  </body>
+</html>
