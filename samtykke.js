@@ -16,6 +16,10 @@
     try { localStorage.removeItem(KEY); } catch (e) {}
     location.reload();
   };
+  // Knapp med data-endre-samtykke (ingen onclick i HTML-en, Modern Web Guidance R44).
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-endre-samtykke]")) window.lmEndreSamtykke();
+  });
 
   function loadPixel() {
     if (!live || window.fbq) return;
