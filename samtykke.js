@@ -42,7 +42,7 @@
     box.setAttribute("aria-label", "Informasjonskapsler");
     box.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;z-index:2147483000;background:#1f252b;color:#f2f4f3;border:1px solid #3a444c;border-radius:8px;padding:16px;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)";
     box.innerHTML =
-      '<p style="margin:0 0 12px">Vi vil bruke Meta-pikselen til å måle om annonsene våre på Facebook og Instagram gir nye brukere. Den setter informasjonskapsler og sender besøket til Meta. <a href="/personvern.html" style="color:#8fd3ae">Les mer</a></p>' +
+      '<p style="margin:0 0 12px">Kan vi måle om annonsene våre på Facebook og Instagram virker? Da får Meta vite at du var her, og lagrer informasjonskapsler i nettleseren din. <a href="/personvern.html#meta" style="color:#8fd3ae">Les mer</a></p>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       '<button type="button" data-valg="ja" style="font:inherit;padding:8px 16px;border-radius:6px;border:1px solid #2f8a5b;background:#2f8a5b;color:#fff;cursor:pointer">Godta</button>' +
       '<button type="button" data-valg="nei" style="font:inherit;padding:8px 16px;border-radius:6px;border:1px solid #8a959c;background:transparent;color:#f2f4f3;cursor:pointer">Avslå</button>' +
@@ -54,7 +54,7 @@
       box.remove();
       if (v === "ja") loadPixel();
     });
-    document.body.appendChild(box);
+    document.body.prepend(box); // først i siden, så Tab når knappene med en gang
   }
   if (document.body) show();
   else document.addEventListener("DOMContentLoaded", show);

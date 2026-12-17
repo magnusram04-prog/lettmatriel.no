@@ -35,10 +35,11 @@
     <table>
       <tr><th>Opplysning</th><th>Hvorfor</th></tr>
       <tr><td>E-postadresse og passord</td><td>For at du skal kunne logge inn. Passordet lagres kryptert hos innloggingstjenesten, og vi kan ikke se det.</td></tr>
-      <tr><td>Firmanavn, org.nr. og hvem som er i firmaet</td><td>Kolleger med samme e-postdomene samles i ett firma, slik at dere deler prisene.</td></tr>
-      <tr><td>Varer du åpner hos grossistene (EL-nummer, NRF-nummer, EAN, varenavn og adressen til varesiden)</td><td>For å vise samme vare hos de andre grossistene, og for å lenke direkte til varen. Listen over varer du har åpnet, lagres på kontoen din og er bare synlig for deg.</td></tr>
+      <tr><td>Firmanavn, org.nr. og hvem som er i firmaet</td><td>Kolleger med samme e-postdomene får spørsmål om å bli med i firmaet, slik at dere deler prisene.</td></tr>
+      <tr><td>Varer du åpner hos grossistene (EL-nummer, NRF-nummer, EAN, varenavn og adressen til varesiden)</td><td>For å vise samme vare hos de andre grossistene, og for å lenke direkte til varen. Listen over varer du har åpnet, lagres på kontoen din og er bare synlig for deg. Varenummer, varenavn og adressen til varesiden kommer også inn i en felles vareliste, slik at andre firma finner samme vare. Andre firma ser ikke hvem som åpnet varen, og ingen priser.</td></tr>
             <tr><td>Prisfiler firmaet laster opp</td><td>For å sammenligne priser. Prisene er bare synlige for deg og kollegene i firmaet ditt. Andre firma ser dem aldri. Vi deler eller selger dem aldri, verken til grossister, produsenter eller andre. Firmaet kan slette prisfilene sine under «Prisfiler».</td></tr>
-      <tr><td>Nettoprisen du ser på en vare hos Ahlsell, Onninen, Brødrene Dahl, Solar, Elektroimportøren, Malmbergs og Etman når du er logget inn der, og prisen hos Eldirekte</td><td>For å sammenligne priser. Prisen lagres på firmaet ditt med dato og hvem i firmaet som så den, og er bare synlig for deg og kollegene i firmaet. Kan slås av i utvidelsen («Lagre prisene jeg ser hos grossistene»).</td></tr>
+      <tr><td>Årsbonus fra grossistene og kundenummeret deres hos dem, hvis firmaet legger det inn (valgfritt)</td><td>Bonusen brukes til å regne ut hvor varen er billigst. Kundenummeret er til egen oversikt. Bare firmaet ditt ser dem.</td></tr>
+      <tr><td>Nettoprisen du ser på en vare hos Ahlsell, Onninen, Brødrene Dahl, Solar, Berggård Amundsen, Elektroimportøren, Malmbergs og Etman når du er logget inn der, og prisen hos Eldirekte</td><td>For å sammenligne priser. Prisen lagres på firmaet ditt med dato og hvem i firmaet som så den, og er bare synlig for deg og kollegene i firmaet. Kan slås av i utvidelsen («Lagre prisene jeg ser hos grossistene»).</td></tr>
       <tr><td>Det du skriver til AI-assistenten, og varene den finner i firmaets priser</td><td>For å foreslå materiell til jobben du beskriver. Teksten, og navn og EL-nummer på varene den finner, sendes til Anthropic, som lager svaret. Prisene sendes ikke. Samtalen lagres ikke hos oss.</td></tr>
       <tr><td>Et tilfeldig nummer for utvidelsen, hvilket firma den hører til, og dagen den eventuelt ble fjernet</td><td>For å se om firmaer slutter å bruke utvidelsen. Når utvidelsen fjernes, åpner nettleseren en side hos oss som merker nummeret som fjernet. Ingen bruker, e-post eller IP-adresse lagres.</td></tr>
       <tr><td>Vurderingen du gir utvidelsen (1–10) og en eventuell kommentar, og hvor mange ganger per dag panelet og spørsmålet om vurdering er vist i firmaet</td><td>For å gjøre utvidelsen bedre. Vurderingen lagres med kontoen din og firmaet. Visningene telles bare som antall per firma og dag.</td></tr>
@@ -56,7 +57,7 @@
     <h2>Besøk på nettsiden</h2>
     <p>Vi teller sidevisninger per dag og side, og hvilket nettsted besøket kom fra (bare domenet, for eksempel google.com). Vi teller også, som antall per dag, om besøket er fra mobil eller PC, hvilke knapper og lenker som blir trykket på, hvor langt ned på siden folk leser, hvor lenge siden er åpen (10, 30, 60 eller 180 sekunder), og om det å lage konto gikk eller feilet. Denne tellingen lagrer ingenting om deg som besøker: ingen IP-adresse, ingen informasjonskapsler og ingen lagring i nettleseren. Logger du inn, husker nettleseren innloggingen og visningsvalgene dine lokalt, slik at du slipper å logge inn hver gang.</p>
 
-    <h2>Meta-pikselen (bare hvis du trykker Godta)</h2>
+    <h2 id="meta">Meta-pikselen (bare hvis du trykker Godta)</h2>
     <p>Første gang du besøker siden, spør vi om du godtar Meta-pikselen. Den bruker vi for å måle om annonsene våre på Facebook og Instagram gir nye brukere, og for å vise annonser til folk som har besøkt siden. Trykker du Godta, lastes pikselen fra Meta Platforms Ireland. Den setter informasjonskapsler og sender Meta hvilken side du besøker, nettleseren din, IP-adressen og at en konto ble laget, uten e-post eller navn. Meta kan behandle dette i USA. Grunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1 a og ekomloven § 2-7b). Trykker du Avslå, lastes ingenting fra Meta. Valget ditt huskes i nettleseren din (localStorage, «lm-samtykke»).</p>
     <p><button type="button" data-endre-samtykke>Endre valget ditt</button></p>
 
@@ -70,7 +71,7 @@
     <p>Vi kan sende en e-post til elektrofirmaer for å fortelle om LettMateriell. Da bruker vi firmanavn og den generelle e-postadressen firmaet selv har lagt ut på nettsiden sin. Grunnlaget er berettiget interesse (artikkel 6 nr. 1 f). Svarer du ikke eller ber oss la være, sletter vi adressen og kontakter deg ikke igjen.</p>
 
     <h2>Grunnlag og hvor lenge</h2>
-    <p>Vi behandler opplysningene for å levere tjenesten du har bedt om (avtale, personvernforordningen artikkel 6 nr. 1 b). Opplysningene lagres så lenge du har en konto. Sletter du kontoen, slettes opplysningene om deg innen 30 dager. Prisopplysninger om varer, som ikke sier noe om deg, kan bli liggende.</p>
+    <p>Vi behandler opplysningene for å levere tjenesten du har bedt om (avtale, personvernforordningen artikkel 6 nr. 1 b). Opplysningene lagres så lenge du har en konto. Sletter du kontoen, slettes opplysningene om deg innen 30 dager. Er du den eneste i firmaet, slettes også firmaet med priser og prisfiler. Er dere flere, blir prisene værende hos firmaet. Varenavn og lenker i den felles varelisten, som ikke sier noe om deg eller firmaet, blir liggende.</p>
 
     <h2>Rettighetene dine</h2>
     <p>Du kan be om innsyn, retting, sletting og å få med deg dataene dine. Send en e-post til
