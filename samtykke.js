@@ -21,11 +21,22 @@
     if (e.target.closest && e.target.closest("[data-endre-samtykke]")) window.lmEndreSamtykke();
   });
 
+  // Pikselen sender adressen til Meta, og lenkene i e-postene våre har innloggingsnøkkelen i adressen.
+  // Den lastes derfor aldri fra en slik lenke, og aldri når noen er logget inn.
+  function privat() {
+    if (/access_token|refresh_token|token_hash|[?&]code=/.test(location.href)) return true;
+    try {
+      return Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token/.test(k); });
+    } catch (e) { return false; }
+  }
+
   function loadPixel() {
-    if (!live || window.fbq) return;
+    if (!live || window.fbq || privat()) return;
     /* eslint-disable */
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
     /* eslint-enable */
+    window.fbq.disablePushState = true; // ingen sending ved sidebytte i appen
+    window.fbq("set", "autoConfig", false, PIXEL); // ingen automatisk lesing av knapper og skjemaer
     window.fbq("init", PIXEL);
     window.fbq("track", "PageView");
     while (queue.length) window.fbq("track", queue.shift());
