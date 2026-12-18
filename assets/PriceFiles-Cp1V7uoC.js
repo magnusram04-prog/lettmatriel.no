@@ -1,0 +1,1 @@
+import{j as r}from"./index-LPxvKkCX.js";import{S as e}from"./Company-DiDd-Wwt.js";import{U as i}from"./Upload-CXwkY26_.js";import"./react-BRnhmgIC.js";import"./supabase-s3XNS0mn.js";function c({membership:s}){return r.jsxs("div",{className:"stack",children:[r.jsx(i,{membership:s}),r.jsx(e,{fromFiles:!0})]})}export{c as default};
